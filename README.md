@@ -10,3 +10,10 @@ Explain the troubleshooting steps, Gradle build logs, and documentation resource
 LabActivity1
 
 During screen rotation, the Activity is usually destroyed and recreated, so lifecycle methods like onPause(), onStop(), onDestroy(), onCreate(), and onStart() are called. When pressing the Home button, the Activity goes to the background, triggering onPause() and onStop(), but it is not necessarily destroyed. Logcat helped me check the sequence of lifecycle methods and understand what happens during each action. I also experienced some setup issues, such as Gradle sync delays and configuration errors, but I was able to fix them and run the application successfully.
+
+
+LabActivity2
+
+ConstraintLayout is best used when creating complex layouts because it allows us to position elements based on their relationships with other views. LinearLayout is useful for arranging elements in a single row or column, while RelativeLayout is used to position elements in relation to other views or the parent layout.
+
+In LabCheck, an explicit Intent is used when opening the StationDetailActivity from the MainActivity because we already know the specific Activity we want to open. An implicit Intent is used when sharing the station report or opening the phone dialer because it allows Android to choose an app that can perform the requested action.
