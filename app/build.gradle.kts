@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.sicamandroid"
+    namespace = "com.example.sicam_appdev"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.sicamandroid"
+        applicationId = "com.example.sicam_appdev"
         minSdk = 25
         targetSdk = 37
         versionCode = 1
