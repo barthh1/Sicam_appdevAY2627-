@@ -7,27 +7,29 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.example.sicam_appdev.databinding.FragmentStationListBinding;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class StationListFragment extends Fragment {
 
-    private FragmentStationListBinding binding;
-    private StationAdapter adapter;
-    private final List<Workstation> masterList = new ArrayList<>();
-
     private static final int FILTER_ALL = 0;
     private static final int FILTER_ISSUES = 1;
     private static final int FILTER_NEEDS_CHECK = 2;
-    private int currentFilter = FILTER_ALL;
 
+    private FragmentStationListBinding binding;
+    private StationAdapter adapter;
+    private final List<Workstation> masterList = new ArrayList<>();
+    private int currentFilter = FILTER_ALL;
 
     private final ActivityResultLauncher<Intent> detailLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -39,17 +41,15 @@ public class StationListFragment extends Fragment {
 
                     for (Workstation w : masterList) {
                         if (w.getId().equals(id)) {
-                            if (newStatus != null) {
-                                w.setStatus(newStatus);
-                            }
-                            if (newNote != null) {
-                                w.setIssueNote(newNote);
-                            }
+                            if (newStatus != null) w.setStatus(newStatus);
+                            if (newNote != null) w.setIssueNote(newNote);
                             break;
                         }
                     }
                     applyCurrentFilter();
-                    Toast.makeText(requireContext(), "Inspection saved: " + newStatus, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(),
+                            "Inspection saved" + (newStatus != null ? ": " + newStatus : ""),
+                            Toast.LENGTH_SHORT).show();
                 }
             });
 
@@ -87,19 +87,20 @@ public class StationListFragment extends Fragment {
             applyCurrentFilter();
         });
 
-        binding.btnFilterIssue.setOnClickListener(v -> {
-            currentFilter = FILTER_ISSUES;
+        binding.btnFilterNeedsCheck.setOnClickListener(v -> {
+            currentFilter = FILTER_NEEDS_CHECK;
             applyCurrentFilter();
         });
 
-
-        binding.btnFilterNeedsCheck.setOnClickListener(v -> {
-            currentFilter = FILTER_NEEDS_CHECK;
+        binding.btnFilterIssue.setOnClickListener(v -> {
+            currentFilter = FILTER_ISSUES;
             applyCurrentFilter();
         });
     }
 
     private void applyCurrentFilter() {
+        if (adapter == null) return;
+
         if (currentFilter == FILTER_ALL) {
             adapter.setItems(masterList);
             return;
@@ -120,7 +121,6 @@ public class StationListFragment extends Fragment {
         masterList.add(new Workstation("1", "PC-01", "CompLab 1", "Ready", "OK"));
         masterList.add(new Workstation("2", "PC-02", "CompLab 1", "Needs Check", "Monitor flicker"));
         masterList.add(new Workstation("3", "PC-03", "CompLab 2", "Issue Logged", "ADB unauthorized"));
-
     }
 
     @Override
