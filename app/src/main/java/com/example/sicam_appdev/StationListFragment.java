@@ -1,4 +1,4 @@
-package com.example.sicam_appdev_androiday2627;
+package com.example.sicam_appdev;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -13,7 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import com.example.sicam_androiday2627.databinding.FragmentStationListBinding;
+import com.example.sicam_appdev.databinding.FragmentStationListBinding;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +22,12 @@ public class StationListFragment extends Fragment {
     private FragmentStationListBinding binding;
     private StationAdapter adapter;
     private final List<Workstation> masterList = new ArrayList<>();
-    private boolean showIssuesOnly = false;
+
+    private static final int FILTER_ALL = 0;
+    private static final int FILTER_ISSUES = 1;
+    private static final int FILTER_NEEDS_CHECK = 2;
+    private int currentFilter = FILTER_ALL;
+
 
     private final ActivityResultLauncher<Intent> detailLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -78,25 +83,32 @@ public class StationListFragment extends Fragment {
         applyCurrentFilter();
 
         binding.btnFilterAll.setOnClickListener(v -> {
-            showIssuesOnly = false;
+            currentFilter = FILTER_ALL;
             applyCurrentFilter();
         });
 
         binding.btnFilterIssue.setOnClickListener(v -> {
-            showIssuesOnly = true;
+            currentFilter = FILTER_ISSUES;
+            applyCurrentFilter();
+        });
+
+
+        binding.btnFilterNeedsCheck.setOnClickListener(v -> {
+            currentFilter = FILTER_NEEDS_CHECK;
             applyCurrentFilter();
         });
     }
 
     private void applyCurrentFilter() {
-        if (!showIssuesOnly) {
+        if (currentFilter == FILTER_ALL) {
             adapter.setItems(masterList);
             return;
         }
+
+        String target = (currentFilter == FILTER_ISSUES) ? "Issue Logged" : "Needs Check";
         List<Workstation> filtered = new ArrayList<>();
         for (Workstation w : masterList) {
-            if ("Issue Logged".equalsIgnoreCase(w.getStatus())
-                    || "Needs Check".equalsIgnoreCase(w.getStatus())) {
+            if (target.equalsIgnoreCase(w.getStatus())) {
                 filtered.add(w);
             }
         }
@@ -108,6 +120,7 @@ public class StationListFragment extends Fragment {
         masterList.add(new Workstation("1", "PC-01", "CompLab 1", "Ready", "OK"));
         masterList.add(new Workstation("2", "PC-02", "CompLab 1", "Needs Check", "Monitor flicker"));
         masterList.add(new Workstation("3", "PC-03", "CompLab 2", "Issue Logged", "ADB unauthorized"));
+
     }
 
     @Override
@@ -115,5 +128,4 @@ public class StationListFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
-}
 }

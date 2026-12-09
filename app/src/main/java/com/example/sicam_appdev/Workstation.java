@@ -23,4 +23,5 @@ public class Workstation {
     public String getIssueNote() { return issueNote; }
     public void setIssueNote(String issueNote) { this.issueNote = issueNote; }
 }
-}
+
+

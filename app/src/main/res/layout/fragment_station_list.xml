@@ -26,7 +26,6 @@
             android:layout_weight="1"
             android:layout_marginStart="6dp"
             android:text="Issues"/>
-
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
